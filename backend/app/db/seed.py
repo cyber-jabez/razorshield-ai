@@ -7,6 +7,7 @@ risk assessments, signals, and the canonical benchmark showcase scenario (CUST_8
 import sys
 import os
 import random
+import secrets
 from datetime import datetime, timedelta
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
@@ -277,7 +278,7 @@ def seed_database():
         if db.query(WebhookEndpoint).count() == 0:
             wh = WebhookEndpoint(
                 url="https://api.merchant-core.com/v1/fraud-alerts",
-                secret="whsec_98fa0129bc81734612984712",
+                secret=f"whsec_{secrets.token_hex(24)}",
                 description="Merchant ERP critical fraud event listener",
                 events="risk.critical,transaction.blocked,investigation.completed",
                 is_active=1
