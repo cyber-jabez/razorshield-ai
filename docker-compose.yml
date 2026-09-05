@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: razorshield-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-razoruser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-razorpassword}
+      POSTGRES_DB: ${POSTGRES_DB:-razorshield}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-razoruser} -d ${POSTGRES_DB:-razorshield}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: razorshield-backend
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-razoruser}:${POSTGRES_PASSWORD:-razorpassword}@postgres:5432/${POSTGRES_DB:-razorshield}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL_NAME: ${LLM_MODEL_NAME:-gpt-4o-mini}
+      MODEL_PATH: ml/models/fraud_detector_xgb.joblib
+      METADATA_PATH: ml/artifacts/model_metadata.json
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: razorshield-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:

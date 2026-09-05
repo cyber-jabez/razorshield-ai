@@ -1,0 +1,70 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.env
+.venv
+venv/
+ENV/
+env/
+
+# === Testing ===
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# === Database files ===
+*.db
+*.sqlite
+*.sqlite3
+
+# === Node / Frontend ===
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+*.tsbuildinfo
+
+# === ML Artifacts (large generated files) ===
+# Keep the trained model and metadata (they are needed to run without re-training)
+# but exclude large raw CSVs
+ml/artifacts/synthetic_transactions.csv
+ml/artifacts/held_out_test_set.csv
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === Docker volumes ===
+pgdata/
+
+# === Secrets ===
+.env
+*.pem
+*.key

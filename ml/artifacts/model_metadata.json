@@ -1,0 +1,220 @@
+{
+  "model_version": "v1.2.0-prod",
+  "loss_class": "Account Takeover (ATO) & Stolen Credential Defense",
+  "model_type": "XGBoost Classifier",
+  "training_date": "2026-09-04T13:32:14.135126",
+  "dataset_version": "synth-v2.0-ato (55,000 samples, noise calibrated)",
+  "train_samples": 38500,
+  "validation_samples": 8250,
+  "held_out_test_samples": 8250,
+  "features": [
+    "transaction_amount",
+    "account_age_days",
+    "transactions_last_24h",
+    "failed_attempts",
+    "device_age_days",
+    "distance_from_last_location",
+    "previous_transaction_amount",
+    "customer_avg_amount",
+    "amount_to_avg_ratio",
+    "velocity_score",
+    "unusual_time",
+    "new_device",
+    "location_change",
+    "chargeback_history",
+    "customer_transaction_count",
+    "payment_method_CARD",
+    "payment_method_UPI",
+    "payment_method_NETBANKING",
+    "payment_method_WALLET",
+    "payment_method_EMI"
+  ],
+  "feature_importance": [
+    {
+      "feature": "device_age_days",
+      "importance": 0.508
+    },
+    {
+      "feature": "location_change",
+      "importance": 0.2765
+    },
+    {
+      "feature": "transactions_last_24h",
+      "importance": 0.0412
+    },
+    {
+      "feature": "distance_from_last_location",
+      "importance": 0.0405
+    },
+    {
+      "feature": "velocity_score",
+      "importance": 0.0398
+    },
+    {
+      "feature": "amount_to_avg_ratio",
+      "importance": 0.017
+    },
+    {
+      "feature": "new_device",
+      "importance": 0.0165
+    },
+    {
+      "feature": "unusual_time",
+      "importance": 0.0125
+    },
+    {
+      "feature": "failed_attempts",
+      "importance": 0.0106
+    },
+    {
+      "feature": "payment_method_UPI",
+      "importance": 0.0093
+    },
+    {
+      "feature": "chargeback_history",
+      "importance": 0.0075
+    },
+    {
+      "feature": "payment_method_NETBANKING",
+      "importance": 0.0046
+    },
+    {
+      "feature": "customer_avg_amount",
+      "importance": 0.0038
+    },
+    {
+      "feature": "payment_method_CARD",
+      "importance": 0.0024
+    },
+    {
+      "feature": "payment_method_WALLET",
+      "importance": 0.0024
+    },
+    {
+      "feature": "transaction_amount",
+      "importance": 0.0024
+    },
+    {
+      "feature": "previous_transaction_amount",
+      "importance": 0.0021
+    },
+    {
+      "feature": "account_age_days",
+      "importance": 0.0015
+    },
+    {
+      "feature": "customer_transaction_count",
+      "importance": 0.0014
+    },
+    {
+      "feature": "payment_method_EMI",
+      "importance": 0.0
+    }
+  ],
+  "best_model_metrics": {
+    "precision": 0.966,
+    "recall": 0.9814,
+    "f1": 0.9736,
+    "roc_auc": 0.9997,
+    "false_positive_rate": 0.0017,
+    "false_negative_rate": 0.0186,
+    "confusion_matrix": {
+      "true_negatives": 7861,
+      "false_positives": 13,
+      "false_negatives": 7,
+      "true_positives": 369
+    }
+  },
+  "model_comparison": {
+    "Logistic Regression": {
+      "validation_metrics": {
+        "precision": 0.743,
+        "recall": 0.9894,
+        "f1": 0.8487,
+        "roc_auc": 0.9985,
+        "false_positive_rate": 0.0164,
+        "false_negative_rate": 0.0106,
+        "confusion_matrix": {
+          "true_negatives": 7744,
+          "false_positives": 129,
+          "false_negatives": 4,
+          "true_positives": 373
+        }
+      },
+      "held_out_test_metrics": {
+        "precision": 0.7135,
+        "recall": 0.9734,
+        "f1": 0.8234,
+        "roc_auc": 0.9971,
+        "false_positive_rate": 0.0187,
+        "false_negative_rate": 0.0266,
+        "confusion_matrix": {
+          "true_negatives": 7727,
+          "false_positives": 147,
+          "false_negatives": 10,
+          "true_positives": 366
+        }
+      }
+    },
+    "Random Forest": {
+      "validation_metrics": {
+        "precision": 0.9763,
+        "recall": 0.9841,
+        "f1": 0.9802,
+        "roc_auc": 0.9999,
+        "false_positive_rate": 0.0011,
+        "false_negative_rate": 0.0159,
+        "confusion_matrix": {
+          "true_negatives": 7864,
+          "false_positives": 9,
+          "false_negatives": 6,
+          "true_positives": 371
+        }
+      },
+      "held_out_test_metrics": {
+        "precision": 0.9633,
+        "recall": 0.9761,
+        "f1": 0.9696,
+        "roc_auc": 0.9996,
+        "false_positive_rate": 0.0018,
+        "false_negative_rate": 0.0239,
+        "confusion_matrix": {
+          "true_negatives": 7860,
+          "false_positives": 14,
+          "false_negatives": 9,
+          "true_positives": 367
+        }
+      }
+    },
+    "XGBoost": {
+      "validation_metrics": {
+        "precision": 0.9791,
+        "recall": 0.9947,
+        "f1": 0.9868,
+        "roc_auc": 0.9999,
+        "false_positive_rate": 0.001,
+        "false_negative_rate": 0.0053,
+        "confusion_matrix": {
+          "true_negatives": 7865,
+          "false_positives": 8,
+          "false_negatives": 2,
+          "true_positives": 375
+        }
+      },
+      "held_out_test_metrics": {
+        "precision": 0.966,
+        "recall": 0.9814,
+        "f1": 0.9736,
+        "roc_auc": 0.9997,
+        "false_positive_rate": 0.0017,
+        "false_negative_rate": 0.0186,
+        "confusion_matrix": {
+          "true_negatives": 7861,
+          "false_positives": 13,
+          "false_negatives": 7,
+          "true_positives": 369
+        }
+      }
+    }
+  }
+}
